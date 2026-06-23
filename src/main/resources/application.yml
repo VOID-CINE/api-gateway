@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Configuración global de CORS para permitir peticiones desde cualquier frontend
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+
+          # ==============================================================
+          # RUTAS DE MICROSERVICIOS
+          # ==============================================================
+          routes:
+            # USER SERVICE (puerto 8081)
+            - id: user-service
+              uri: ${USER_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/users/**
+
+            # LOYALTY SERVICE (puerto 8082)
+            - id: loyalty-service
+              uri: ${LOYALTY_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/loyalty/**
+
+            # MEMBERSHIP SERVICE (puerto 8083)
+            - id: membership-service
+              uri: ${MEMBERSHIP_SERVICE_URL:http://localhost:8083}
+              predicates:
+                - Path=/memberships/**
+
+            # ==============================================================
+            # PLANTILLA PARA NUEVOS MICROSERVICIOS DE COMPAÑEROS
+            # Para agregar un nuevo servicio, tus compañeros deben:
+            # 1. Copiar este bloque de ejemplo.
+            # 2. Reemplazar 'servicio-ejemplo' y 'PUERTO'.
+            #
+            # - id: servicio-ejemplo
+            #   uri: ${SERVICIO_EJEMPLO_URL:http://localhost:PUERTO}
+            #   predicates:
+            #     - Path=/ruta-ejemplo/**
+            # ==============================================================
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
