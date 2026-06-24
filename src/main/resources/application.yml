@@ -23,35 +23,60 @@ spring:
           # RUTAS DE MICROSERVICIOS
           # ==============================================================
           routes:
-            # USER SERVICE (puerto 8081)
+            # USER SERVICE (puerto 8081) -Darko
             - id: user-service
               uri: ${USER_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/users/**
 
-            # LOYALTY SERVICE (puerto 8082)
+            # LOYALTY SERVICE (puerto 8082) -Darko
             - id: loyalty-service
               uri: ${LOYALTY_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/loyalty/**
 
-            # MEMBERSHIP SERVICE (puerto 8083)
+            # MEMBERSHIP SERVICE (puerto 8083) -Darko
             - id: membership-service
               uri: ${MEMBERSHIP_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/memberships/**
 
-            # ==============================================================
-            # PLANTILLA PARA NUEVOS MICROSERVICIOS DE COMPAÑEROS
-            # Para agregar un nuevo servicio, tus compañeros deben:
-            # 1. Copiar este bloque de ejemplo.
-            # 2. Reemplazar 'servicio-ejemplo' y 'PUERTO'.
-            #
-            # - id: servicio-ejemplo
-            #   uri: ${SERVICIO_EJEMPLO_URL:http://localhost:PUERTO}
-            #   predicates:
-            #     - Path=/ruta-ejemplo/**
-            # ==============================================================
+
+            # PROVIDER SERVICE (puerto 8084) -Dylan 
+            - id: provider-service
+              uri: ${PROVIDER_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/providers/**
+                
+
+            # THEATER SERVICE (puerto 8085) -Dylan
+            - id: theater-service
+              uri: ${THEATER_SERVICE_URL:http://localhost:8085}
+              predicates:
+                - Path=/theaters/**
+
+
+            # ARCADE MACHINE SERVICE (puerto 8090) -Joaquin
+            - id: arcade-machine-service
+              uri: ${ARCADE_MACHINE_SERVICE_URL:http://localhost:8090}
+              predicates:
+                - Path=/arcade-machines/**
+
+
+            # ARCADE PRIZE SERVICE (puerto 8091) -Joaquin
+            - id: arcade-prize-service
+              uri: ${ARCADE_PRIZE_SERVICE_URL:http://localhost:8091}
+              predicates:
+                - Path=/arcade-prizes/**
+
+
+            # CUSTOMER FEEDBACK SERVICE (puerto 8087) -Diego
+            - id: customer-feedback-service
+              uri: ${CUSTOMER_FEEDBACK_SERVICE_URL:http://localhost:8087}
+              predicates:
+                - Path=/customer-feedbacks/**
+
+
 
 server:
   port: 8080
